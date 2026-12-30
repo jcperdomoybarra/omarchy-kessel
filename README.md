@@ -47,7 +47,7 @@ To also remove Kessel itself, run `kessel uninstall` (or `kessel uninstall --pur
 
 - No `sudo`, `pkexec`, or install shell scripts are required.
 - Pure QML plugin (`manifest.json`, `BarWidget.qml`, `i18n/`).
-- The overlay socket lives strictly under `$XDG_RUNTIME_DIR/kessel-overlay.sock` (never `/tmp` when `XDG_RUNTIME_DIR` is set). CDP is loopback-only (`127.0.0.1`) and uses an isolated browser profile.
+- The overlay socket lives strictly under `$XDG_RUNTIME_DIR/kessel-overlay.sock` (the listener is disabled when `XDG_RUNTIME_DIR` is unset, never falling back to `/tmp`) with a per-connection byte cap enforced as chunks arrive. CDP is loopback-only (`127.0.0.1`) and uses an isolated browser profile.
 - Upstream project: [jcperdomoybarra/kessel](https://github.com/jcperdomoybarra/kessel).
 
 ## Support

@@ -31,9 +31,12 @@ BarWidget {
     var peers = root.bar.moduleWidgets(root.moduleName)
     return !peers || peers.length === 0 || peers[0] === root
   }
+  readonly property int maxOverlayLineBytes: 1024
+  readonly property int maxOverlayConnBytes: 8192
+
   readonly property string overlaySocketPath: {
     var rt = Quickshell.env("XDG_RUNTIME_DIR")
-    return (rt && rt.length > 0 ? rt : "/tmp") + "/kessel-overlay.sock"
+    return (rt && rt.length > 0) ? (rt + "/kessel-overlay.sock") : ""
   }
 
   readonly property string kesselBin: Quickshell.env("HOME") + "/.local/bin/kessel"
@@ -126,11 +129,43 @@ BarWidget {
   }
 
   SocketServer {
-    active: root.isPrimaryOverlayHost
+    active: root.isPrimaryOverlayHost && root.overlaySocketPath.length > 0
     path: root.overlaySocketPath
     handler: Socket {
+      id: clientSocket
+      property string pendingBuf: ""
+      property int totalBytes: 0
+
       parser: SplitParser {
-        onRead: function(line) { root.handleOverlayLine(line) }
+        splitMarker: ""
+        onRead: function(chunk) {
+          if (!chunk) return
+          clientSocket.totalBytes += chunk.length
+          if (clientSocket.totalBytes > root.maxOverlayConnBytes) {
+            clientSocket.pendingBuf = ""
+            clientSocket.connected = false
+            return
+          }
+          clientSocket.pendingBuf += chunk
+          if (clientSocket.pendingBuf.length > root.maxOverlayLineBytes && clientSocket.pendingBuf.indexOf("\n") === -1) {
+            clientSocket.pendingBuf = ""
+            clientSocket.connected = false
+            return
+          }
+          var nl = clientSocket.pendingBuf.indexOf("\n")
+          while (nl !== -1) {
+            var line = clientSocket.pendingBuf.slice(0, nl)
+            clientSocket.pendingBuf = clientSocket.pendingBuf.slice(nl + 1)
+            if (line.length <= root.maxOverlayLineBytes) {
+              root.handleOverlayLine(line)
+            }
+            nl = clientSocket.pendingBuf.indexOf("\n")
+          }
+          if (clientSocket.pendingBuf.length > root.maxOverlayLineBytes) {
+            clientSocket.pendingBuf = ""
+            clientSocket.connected = false
+          }
+        }
       }
     }
   }
