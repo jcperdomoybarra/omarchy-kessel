@@ -1,0 +1,9 @@
+{
+  "tooltip.off": "Kessel CDP: OFF — Left-click to enable & launch isolated Brave",
+  "tooltip.on": {
+    "one": "Kessel CDP: ON (%1 tab) — Left-click to turn OFF, right-click to launch",
+    "other": "Kessel CDP: ON (%1 tabs) — Left-click to turn OFF, right-click to launch"
+  },
+  "tooltip.onClosed": "Kessel CDP: ON (browser closed) — Left-click to turn OFF, right-click to launch Brave",
+  "tooltip.busy": "Kessel CDP: updating…"
+}

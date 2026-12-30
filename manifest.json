@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "jcperdomoybarra.kessel-cdp",
+  "name": "Kessel CDP",
+  "version": "1.0.1",
+  "author": "jcperdomoybarra",
+  "description": "One-click toggle for Kessel isolated Chromium/Brave CDP bridge",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Kessel CDP",
+    "description": "One-click toggle for Kessel isolated Chromium/Brave CDP bridge",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

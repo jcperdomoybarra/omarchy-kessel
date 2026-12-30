@@ -1,0 +1,9 @@
+{
+  "tooltip.off": "Kessel CDP: apagado — Clic izquierdo para activar y abrir Brave aislado",
+  "tooltip.on": {
+    "one": "Kessel CDP: activo (%1 pestaña) — Clic izquierdo para apagar, clic derecho para abrir",
+    "other": "Kessel CDP: activo (%1 pestañas) — Clic izquierdo para apagar, clic derecho para abrir"
+  },
+  "tooltip.onClosed": "Kessel CDP: activo (navegador cerrado) — Clic izquierdo para apagar, clic derecho para abrir Brave",
+  "tooltip.busy": "Kessel CDP: actualizando…"
+}
