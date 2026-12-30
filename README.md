@@ -8,11 +8,7 @@ Bar widget (`K` toggle) and passive Wayland `layer-shell` click overlay for [Kes
 
 ### Step 1 — Install Kessel (required)
 
-This plugin is the Omarchy bar widget and visual overlay for Kessel. Install Kessel first (always pulls the latest version):
-
-```bash
-git clone --depth 1 https://github.com/jcperdomoybarra/kessel.git ~/.local/share/kessel/src && python3 ~/.local/share/kessel/src/install.py
-```
+This plugin is the Omarchy bar widget and visual overlay for Kessel. Install the latest version of Kessel first by following the [Kessel Quick Start guide](https://github.com/jcperdomoybarra/kessel#quick-start).
 
 ### Step 2 — Add the Omarchy bar plugin
 

@@ -4,6 +4,7 @@
   "name": "Kessel CDP",
   "version": "1.0.1",
   "author": "jcperdomoybarra",
+  "license": "MIT",
   "description": "One-click toggle for Kessel isolated Chromium/Brave CDP bridge",
   "kinds": ["bar-widget"],
   "entryPoints": {
